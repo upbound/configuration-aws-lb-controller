@@ -54,8 +54,8 @@ spec:
                               reference cannot be resolved. 'Optional' means this reference will be
                               a no-op if it cannot be resolved.
                             enum:
-                              - Required
-                              - Optional
+                            - Required
+                            - Optional
                             type: string
                           resolve:
                             description: |-
@@ -64,12 +64,12 @@ spec:
                               the corresponding field is not present. Use 'Always' to resolve the
                               reference on every reconcile.
                             enum:
-                              - Always
-                              - IfNotPresent
+                            - Always
+                            - IfNotPresent
                             type: string
                         type: object
                     required:
-                      - name
+                    - name
                     type: object
                   clusterNameSelector:
                     description: Selector for a Cluster in eks to populate clusterName.
@@ -96,8 +96,8 @@ spec:
                               reference cannot be resolved. 'Optional' means this reference will be
                               a no-op if it cannot be resolved.
                             enum:
-                              - Required
-                              - Optional
+                            - Required
+                            - Optional
                             type: string
                           resolve:
                             description: |-
@@ -106,24 +106,24 @@ spec:
                               the corresponding field is not present. Use 'Always' to resolve the
                               reference on every reconcile.
                             enum:
-                              - Always
-                              - IfNotPresent
+                            - Always
+                            - IfNotPresent
                             type: string
                         type: object
                     type: object
                   managementPolicies:
-                      description: ManagementPolicies for AWS EC2 resources. Defaults to ["*"] which includes all operations (Create, Observe, Update, Delete, LateInitialize). To orphan resources on deletion, use ["Create", "Observe", "Update", "LateInitialize"].
-                      type: array
-                      items:
-                        type: string
-                        enum:
-                          - "*"
-                          - Create
-                          - Observe
-                          - Update
-                          - Delete
-                          - LateInitialize
-                        default: "*"
+                    description: ManagementPolicies for AWS EC2 resources. Defaults to ["*"] which includes all operations (Create, Observe, Update, Delete, LateInitialize). To orphan resources on deletion, use ["Create", "Observe", "Update", "LateInitialize"].
+                    type: array
+                    items:
+                      type: string
+                      enum:
+                      - "*"
+                      - Create
+                      - Observe
+                      - Update
+                      - Delete
+                      - LateInitialize
+                      default: "*"
                   providerConfigName:
                     description: Crossplane ProviderConfig to use for provisioning aws resources
                     type: string
@@ -160,4 +160,3 @@ spec:
                 type: string
         required:
         - spec
-        type: object
